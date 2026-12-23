@@ -1,5 +1,6 @@
 package br.com.davidev.screenmatch;
 
+import br.com.davidev.screenmatch.model.DadosEpisodio;
 import br.com.davidev.screenmatch.model.DadosSerie;
 import br.com.davidev.screenmatch.service.ConsumoAPI;
 import br.com.davidev.screenmatch.service.ConverteDados;
@@ -25,6 +26,11 @@ public class ScreenmatchApplication implements CommandLineRunner {
         System.out.println(json);
         ConverteDados conversor = new ConverteDados();
         DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
-        System.out.println("\nOs dados da série são: " + dados);
+        System.out.println("\nOs dados da série são -> " + dados);
+
+        json = consumoApi.obterDados("https://www.omdbapi.com/?t=sintonia&season=1&episode=2&apikey=f0069b7b");
+        DadosEpisodio dadosEpisodio = conversor.obterDados(json, DadosEpisodio.class);
+        System.out.println("\nos dados do episódio -> " + dadosEpisodio);
+
     }
 }
