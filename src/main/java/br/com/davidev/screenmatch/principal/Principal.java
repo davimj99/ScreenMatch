@@ -6,9 +6,8 @@ import br.com.davidev.screenmatch.model.DadosTemporada;
 import br.com.davidev.screenmatch.service.ConsumoAPI;
 import br.com.davidev.screenmatch.service.ConverteDados;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Principal {
     Scanner leitura = new Scanner(System.in);
@@ -46,6 +45,24 @@ public class Principal {
 //                System.out.println(episodiosTemporada.get(j).titulo());
 //            }
 //        }
+
         temporadas.forEach(t -> t.episodios().forEach(e -> System.out.println(e.titulo())));
+
+//        List<String> nomes = Arrays.asList("David", "Mariana", "Dudu", "Nida");
+//        nomes.stream().sorted().limit(3)
+//                .filter(n -> n.startsWith("D"))
+//                .map(String::toUpperCase)
+//                .forEach(System.out::println);
+
+        List<DadosEpisodio> dadosEpisodio = temporadas.stream()
+                .flatMap(t -> t.episodios().stream())
+                .collect(Collectors.toList());
+
+        System.out.println("\n Top 5 Episodios:");
+        dadosEpisodio.stream()
+                .filter(e -> !e.avaliacao().equalsIgnoreCase("N/A"))
+                .sorted(Comparator.comparing(DadosEpisodio::avaliacao).reversed())
+                .limit(5)
+                .forEach(System.out::println);
     }
 }
