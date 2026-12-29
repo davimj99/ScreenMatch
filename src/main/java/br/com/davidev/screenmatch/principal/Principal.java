@@ -53,12 +53,6 @@ public class Principal {
 
         temporadas.forEach(t -> t.episodios().forEach(e -> System.out.println(e.titulo())));
 
-//        List<String> nomes = Arrays.asList("David", "Mariana", "Dudu", "Nida");
-//        nomes.stream().sorted().limit(3)
-//                .filter(n -> n.startsWith("D"))
-//                .map(String::toUpperCase)
-//                .forEach(System.out::println);
-
         List<DadosEpisodio> dadosEpisodio = temporadas.stream()
                 .flatMap(t -> t.episodios().stream())
                 .collect(Collectors.toList());
@@ -66,8 +60,13 @@ public class Principal {
         System.out.println("\n Top 5 Episodios:");
         dadosEpisodio.stream()
                 .filter(e -> !e.avaliacao().equalsIgnoreCase("N/A"))
+                .peek(e -> System.out.println("Primeiro filtro N/A " + e))
                 .sorted(Comparator.comparing(DadosEpisodio::avaliacao).reversed())
+                .peek(e -> System.out.println("Ordenação " + e))
                 .limit(5)
+                .peek(e -> System.out.println("Limite " + e))
+                .map(e -> e.titulo().toUpperCase())
+                .peek(e -> System.out.println("Mapeamento " + e))
                 .forEach(System.out::println);
 
         List<Episodio> episodio = temporadas.stream()
