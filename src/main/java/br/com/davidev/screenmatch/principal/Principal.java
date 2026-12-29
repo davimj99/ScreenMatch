@@ -7,6 +7,10 @@ import br.com.davidev.screenmatch.model.Episodio;
 import br.com.davidev.screenmatch.service.ConsumoAPI;
 import br.com.davidev.screenmatch.service.ConverteDados;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -73,5 +77,19 @@ public class Principal {
 
         episodio.forEach(System.out::println);
 
+        System.out.println("A partir de que ano você deseja ver os episódios?");
+        var ano = leitura.nextInt();
+        leitura.nextLine();
+
+        LocalDate dataBusca = LocalDate.of(ano, 1, 1);
+
+        DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        episodio.stream()
+                .filter(e -> e.getDataLancamento() != null && e.getDataLancamento().isAfter(dataBusca))
+                .forEach(e -> System.out.println(
+                        "Temporada: " + e.getNumeroEpisodio() +
+                                " Episódio: " + e.getDataLancamento() +
+                                " Data Lancamento: " + e.getDataLancamento().format(formatador)
+                ));
     }
 }
