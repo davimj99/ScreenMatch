@@ -3,6 +3,7 @@ package br.com.davidev.screenmatch.principal;
 import br.com.davidev.screenmatch.model.DadosEpisodio;
 import br.com.davidev.screenmatch.model.DadosSerie;
 import br.com.davidev.screenmatch.model.DadosTemporada;
+import br.com.davidev.screenmatch.model.Episodio;
 import br.com.davidev.screenmatch.service.ConsumoAPI;
 import br.com.davidev.screenmatch.service.ConverteDados;
 
@@ -64,5 +65,13 @@ public class Principal {
                 .sorted(Comparator.comparing(DadosEpisodio::avaliacao).reversed())
                 .limit(5)
                 .forEach(System.out::println);
+
+        List<Episodio> episodio = temporadas.stream()
+                .flatMap(t -> t.episodios().stream()
+                        .map(d -> new Episodio(t.numeroEpisodio(), d))
+                ).collect(Collectors.toList());
+
+        episodio.forEach(System.out::println);
+
     }
 }
